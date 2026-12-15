@@ -92,10 +92,16 @@
                             </td>
 
                             <td>
-                                <img src="{{ asset('storage/' . $workshop->gambar) }}"
-                                     width="80" height="60"
-                                     style="object-fit: cover;"
-                                     class="rounded">
+                                @if ($workshop->gambar)
+                                    <img src="{{ asset($workshop->gambar) }}"
+                                         width="80"
+                                         height="60"
+                                         style="object-fit: cover;"
+                                         class="rounded"
+                                         alt="{{ $workshop->tema }}">
+                                @else
+                                    <span class="text-muted">Tidak ada gambar</span>
+                                @endif
                             </td>
 
                             <td>{{ $workshop->tema }}</td>
@@ -111,7 +117,8 @@
                                 </a>
 
                                 <form action="{{ route('workshops.destroy', $workshop->id) }}"
-                                      method="POST" class="d-inline"
+                                      method="POST"
+                                      class="d-inline"
                                       onsubmit="return confirm('Yakin ingin menghapus data ini?')">
                                     @csrf
                                     @method('DELETE')

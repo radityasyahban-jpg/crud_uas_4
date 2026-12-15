@@ -51,6 +51,7 @@
 
         .workshop-card img {
             height: 200px;
+            width: 100%;
             object-fit: cover;
         }
 
@@ -96,10 +97,8 @@
                     </li>
                 </ul>
             </div>
-
         </div>
     </nav>
-
 
     <!-- HERO -->
     <section class="hero">
@@ -116,7 +115,6 @@
             </a>
         </div>
     </section>
-
 
     <!-- DATA WORKSHOP -->
     <section class="workshop-section" id="workshop">
@@ -137,7 +135,7 @@
                         <div class="card workshop-card">
 
                             @if ($workshop->gambar)
-                                <img src="{{ asset('storage/' . $workshop->gambar) }}"
+                                <img src="{{ asset($workshop->gambar) }}"
                                      class="card-img-top"
                                      alt="{{ $workshop->tema }}">
                             @else
@@ -189,7 +187,6 @@
             </div>
         </div>
     </section>
-
 
     <!-- FOOTER -->
     <footer class="footer">
