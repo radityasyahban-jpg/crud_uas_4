@@ -43,9 +43,21 @@ Route::get('/buat-admin-sekali', function () {
             }
         }
 
+Route::get('/cek-admin', function () {
+    $u = \App\Models\User::where('username', 'admin')->first();
+    if (!$u) return 'User admin TIDAK ADA. Total user: ' . \App\Models\User::count();
+
+    $cocok = \Illuminate\Support\Facades\Hash::check('admin12345', $u->password) ? 'YA' : 'TIDAK';
+    $attempt = \Illuminate\Support\Facades\Auth::attempt(['username' => 'admin', 'password' => 'admin12345']) ? 'BERHASIL' : 'GAGAL';
+    $model = config('auth.providers.users.model');
+
+    return "User ada. Password cocok: $cocok | Auth::attempt: $attempt | Model auth: $model";
+});
+
         $user->save();
         return 'Admin dibuat';
     } catch (\Throwable $e) {
         return 'Error: ' . $e->getMessage();
     }
 });
+
