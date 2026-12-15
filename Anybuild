@@ -18,8 +18,7 @@ laravel_serve(
     config,
     build,
     name = "crud_uas_4",
-    commands = {
-        "start": "php -S 0.0.0.0:$PORT -t public",
+    extra_commands = {
         "after_deploy": "php artisan migrate --force",
     },
 )
