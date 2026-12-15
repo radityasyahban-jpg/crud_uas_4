@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -30,4 +29,23 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('/admin/workshops', WorkshopController::class)
         ->names('workshops');
+});
+
+// SEMENTARA: hapus route ini setelah berhasil login
+Route::get('/buat-admin-sekali', function () {
+    try {
+        $user = \App\Models\User::where('username', 'admin')->first() ?? new \App\Models\User();
+        $user->forceFill(['username' => 'admin', 'password' => \Illuminate\Support\Facades\Hash::make('admin12345')]);
+
+        foreach (['name' => 'Admin', 'email' => 'admin@gmail.com'] as $kolom => $nilai) {
+            if (\Illuminate\Support\Facades\Schema::hasColumn('users', $kolom)) {
+                $user->forceFill([$kolom => $nilai]);
+            }
+        }
+
+        $user->save();
+        return 'Admin dibuat';
+    } catch (\Throwable $e) {
+        return 'Error: ' . $e->getMessage();
+    }
 });
